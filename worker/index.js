@@ -92,25 +92,10 @@ const LEGACY_EXACT = {
   '/monitor.html': '/',
 };
 
-// Pages held back from publication until first-party data can be added
-// (2026-11-13). These are 302, deliberately temporary: each URL returns to its
-// own address once the data exists. Do not convert these to 301.
-const HELD_BACK = {
-  '/industry/healthcare-geo.html': '/industry-applications.html',
-  '/industry/finance-geo.html': '/industry-applications.html',
-  '/industry/education-geo.html': '/industry-applications.html',
-  '/industry/legal-geo.html': '/industry-applications.html',
-  '/data/roi-calculation.html': '/data-formulas.html',
-  '/data/geo-benchmarks.html': '/data-formulas.html',
-  '/data/ai-referral-attribution.html': '/data-formulas.html',
-};
-
 /** Map an obsolete request path to its current location, or null if not legacy.
- *  Returns { to, code } so held-back pages can answer 302 while true legacy URLs
- *  keep the permanent 301. */
+ *  Returns { to, code } so true legacy URLs keep the permanent 301. */
 function legacyRedirect(pathname) {
   const p = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
-  if (HELD_BACK[p]) return { to: HELD_BACK[p], code: 302 };
   if (LEGACY_EXACT[p]) return { to: LEGACY_EXACT[p], code: 301 };
   if (CHAPTER_REDIRECTS[p]) return { to: CHAPTER_REDIRECTS[p], code: 301 };
   const enCh = p.match(/^\/en(\/ch0[1-9]\.html)$/);

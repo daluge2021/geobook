@@ -5,7 +5,7 @@
   "url": "https://geo010.com",
   "description": "A complete English-language knowledge base on Generative Engine Optimization (GEO): how AI answer engines select, cite, and recommend brands, plus the practical playbooks to get cited.",
   "language": "en",
-  "updated": "2026-11-13",
+  "updated": "2026-11-30",
   "keywords": [
     "GEO",
     "Generative Engine Optimization",
@@ -50,7 +50,7 @@
     {
       "number": "VII",
       "title": "Industry Applications",
-      "url": "https://geo010.com/industry-applications.html"
+      "url": "https://geo010.com/industry/healthcare-geo.html"
     },
     {
       "number": "VIII",

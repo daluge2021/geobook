@@ -130,7 +130,7 @@
   "description": "AI assistants rarely send a referrer, include tracking params, or even a click. Practical attribution methods: AI-specific landing fingerprints, self-reported sources, direct-traffic spikes, behavior signatures, and multi-touch timing.",
   "author": { "@type": "Person", "name": "Junfeng Lu", "url": "https://geo010.com/about.html#author" },
   "datePublished": "2026-09-16",
-  "dateModified": "2026-11-13",
+  "dateModified": "2026-11-30",
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://geo010.com/data/ai-referral-attribution.html" },
   "publisher": { "@type": "Organization", "name": "GEO Notes", "url": "https://geo010.com" },
   "inLanguage": "en"
@@ -315,7 +315,7 @@
     <div class="content">
       <div class="breadcrumb"><a href="../index.html">Home</a> › <a href="../data-formulas.html">Data & Formulas</a> › How to Attribute AI Referrals</div>
 
-<div class="article-meta"><span>By <a href="../about.html">Junfeng Lu</a></span><span>·</span><span>Updated: 2026-11-13</span><span>·</span><span>Practical methods; no vendor data required</span></div>
+<div class="article-meta"><span>By <a href="../about.html">Junfeng Lu</a></span><span>·</span><span>Updated: 2026-11-30</span><span>·</span><span>Practical methods; no vendor data required</span></div>
 
 <h1>How to Attribute AI Referrals: Tracking Traffic and Leads from AI</h1>
 
@@ -438,6 +438,8 @@
 <p>Given that, the defensible approach is triangulation rather than precision: crawler logs tell you which pages were read, a hand-run engine test tells you which pages were quoted, and landing-page data tells you which pages people arrive on. Where all three point at the same page, you have a plausible AI-influenced path. Where they do not, you have noise.</p>
 
 <p>What we refuse to do is publish a headline like "18% of traffic came from AI" when the mechanism does not exist to support it. If a vendor shows you that number, ask to see the referrer strings. In our logs, they are not there.</p>
+
+<p>One thing we can now state precisely: <strong>Search Console does not expose referrer-level AI attribution</strong>, so no GSC export can fill that gap. The verifiable signal we do have is <code>verifiedBotCategory</code> from our Cloudflare edge logs: over November 23&ndash;30, 2026, Cloudflare verified <strong>200 requests from AI Crawlers, 44 from AI Search, and 3 from AI Assistants</strong>. That tells us which AI systems read the site &mdash; the readiness half of the chain &mdash; but says nothing about the human clicks they may enable. Source: Cloudflare verified bot logs, 8-day window Nov 23&ndash;30, 2026.</p>
 
 <blockquote><strong>Method and limits:</strong> observation from one site Worker logs, August–September 2026. Absence of attributable referrers in our logs is not proof that no AI-referred traffic exists — only that it cannot be separated from direct.</blockquote>
 
