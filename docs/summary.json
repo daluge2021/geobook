@@ -3,7 +3,7 @@
   "description": "A complete English-language knowledge base on Generative Engine Optimization (GEO): 60 in-depth articles and 10 glossary terms across 9 chapters, each with an overview page, plus a Community hub, covering how AI answer engines select, cite, and recommend brands.",
   "url": "https://geo010.com",
   "language": "en",
-  "updated": "2026-11-21",
+  "updated": "2026-11-30",
   "keywords": [
     "GEO",
     "Generative Engine Optimization",
@@ -62,7 +62,7 @@
       "number": "VIII",
       "title": "Case Studies",
       "url": "https://geo010.com/case-studies.html",
-      "articleCount": 8
+      "articleCount": 11
     },
     {
       "number": "IX",
@@ -74,6 +74,26 @@
       "title": "Community",
       "url": "https://geo010.com/community.html",
       "articleCount": 5
+    }
+  ],
+  "articles": [
+    {
+      "title": "How This Site Measured 243 Verified AI Crawler Visits in 7 Days (No UA Guesswork)",
+      "url": "https://geo010.com/cases/verified-crawler-audit.html",
+      "chapter": "VIII. Case Studies",
+      "datePublished": "2026-11-30"
+    },
+    {
+      "title": "Case Study: A 13-Page Tool Site Earned 102 Verified AI Crawler Visits in 7 Days",
+      "url": "https://geo010.com/cases/tool-site-ai-discovery.html",
+      "chapter": "VIII. Case Studies",
+      "datePublished": "2026-11-30"
+    },
+    {
+      "title": "Zero AI Crawls: Baseline Audit of a 28-Page Site AI Bots Haven't Found",
+      "url": "https://geo010.com/cases/zero-ai-crawls-baseline.html",
+      "chapter": "VIII. Case Studies",
+      "datePublished": "2026-11-30"
     }
   ],
   "glossary": "https://geo010.com/glossary.html",

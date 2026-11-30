@@ -6,7 +6,28 @@
   <description>60 in-depth articles on Generative Engine Optimization, from fundamentals to implementation. Master the GEO playbook for AI-era brand growth.</description>
   <language>en</language>
   <atom:link href="https://geo010.com/feed.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Sat, 21 Nov 2026 00:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
+  <item>
+    <title>How This Site Measured 243 Verified AI Crawler Visits in 7 Days (No UA Guesswork)</title>
+    <link>https://geo010.com/cases/verified-crawler-audit.html</link>
+    <guid>https://geo010.com/cases/verified-crawler-audit.html</guid>
+    <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+    <description>A seven-day, first-party audit of geo010.com: 243 Cloudflare-verified AI crawler visits, the verifiedBotCategory method, the Worker + D1 stack, and why user-agent strings were never counted.</description>
+  </item>
+  <item>
+    <title>Case Study: A 13-Page Tool Site Earned 102 Verified AI Crawler Visits in 7 Days</title>
+    <link>https://geo010.com/cases/tool-site-ai-discovery.html</link>
+    <guid>https://geo010.com/cases/tool-site-ai-discovery.html</guid>
+    <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+    <description>A small tool site, about two weeks old, recorded 102 Cloudflare-verified AI crawler visits in seven days. What it shipped, what the data shows, and the two problems still open.</description>
+  </item>
+  <item>
+    <title>Zero AI Crawls: Baseline Audit of a 28-Page Site AI Bots Haven't Found</title>
+    <link>https://geo010.com/cases/zero-ai-crawls-baseline.html</link>
+    <guid>https://geo010.com/cases/zero-ai-crawls-baseline.html</guid>
+    <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+    <description>A three-week-old, 28-page site recorded zero verified AI crawls in seven days. An honest baseline, three diagnosed causes, a fix playbook, and a control-group comparison.</description>
+  </item>
   <item>
     <title>Eight Pages, Full Schema, 102 Real Crawlers: A Tool Site Audited Against Verified Bots</title>
     <link>https://geo010.com/cases/tool-site-launch-audit.html</link>

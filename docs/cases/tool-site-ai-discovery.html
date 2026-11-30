@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HR83BY3KLG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HR83BY3KLG');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study: A 13-Page Tool Site Earned 102 Verified AI Crawler Visits in 7 Days - GEO Encyclopedia</title>
+<meta name="description" content="A small tool site, about two weeks old, recorded 102 Cloudflare-verified AI crawler visits in seven days. What it shipped, what the data shows, and the two problems still open.">
+<link rel="canonical" href="https://geo010.com/cases/tool-site-ai-discovery.html"/>
+<link rel="alternate" type="application/rss+xml" title="GEO Encyclopedia RSS" href="https://geo010.com/feed.xml">
+<meta property="og:title" content="Case Study: A 13-Page Tool Site Earned 102 Verified AI Crawler Visits in 7 Days"/>
+<meta property="og:description" content="A small tool site, about two weeks old, recorded 102 Cloudflare-verified AI crawler visits in seven days. What it shipped, what the data shows, and the two problems still open."/>
+<meta property="og:url" content="https://geo010.com/cases/tool-site-ai-discovery.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:image" content="https://geo010.com/og-image.png"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:site_name" content="GEO Encyclopedia"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Case Study: A 13-Page Tool Site Earned 102 Verified AI Crawler Visits in 7 Days"/>
+<meta name="twitter:description" content="A small tool site, about two weeks old, recorded 102 Cloudflare-verified AI crawler visits in seven days. What it shipped, what the data shows, and the two problems still open."/>
+<meta name="twitter:image" content="https://geo010.com/og-image.png"/>
+<meta name="keywords" content="small site AI discovery,verified crawler visits,tool site GEO,WebApplication schema,Offer schema,FAQPage,thin homepage">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; line-height: 1.9; color: #1a1a1a; background: #f5f5f5; }
+  .main { flex: 1; max-width: 800px; margin: 0 auto; padding: 48px 32px 80px; }
+  .content { background: #fff; border-radius: 12px; padding: 40px 48px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .content .breadcrumb { color: #888; font-size: 0.85em; margin-bottom: 16px; }
+  .article-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: #888; font-size: 0.88em; margin: 4px 0 16px; }
+  .article-meta a { color: #0066cc; text-decoration: none; }
+  .article-meta a:hover { text-decoration: underline; }
+  .content .breadcrumb a { color: #0066cc; text-decoration: none; }
+  .content .breadcrumb a:hover { text-decoration: underline; }
+  .content h1 { font-size: 1.5em; margin: 40px 0 12px; color: #1a1a2e; padding-top: 8px; }
+  .content h1:first-of-type { margin-top: 0; }
+  .content h2 { font-size: 1.4em; margin: 32px 0 16px; color: #1a1a2e; padding-bottom: 8px; border-bottom: 1px solid #f0f0f0; }
+  .content h3 { font-size: 1.15em; margin: 24px 0 12px; color: #333; }
+  .content p { margin-bottom: 16px; color: #333; }
+  .content p:last-child { margin-bottom: 0; }
+  .content strong { color: #111; }
+  .content blockquote { margin: 16px 0; padding: 16px 20px; background: #f8f9ff; border-left: 4px solid #4fc3f7; border-radius: 0 8px 8px 0; color: #555; font-style: normal; }
+  .content blockquote strong { color: #1a1a2e; }
+  .content hr { margin: 32px 0; border: none; border-top: 1px solid #e8e8e8; }
+  .content ul, .content ol { margin: 8px 0 16px 24px; }
+  .content li { margin-bottom: 6px; color: #333; }
+  .content table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.93em; }
+  .content th { background: #f0f2f5; padding: 10px 14px; text-align: left; font-weight: 600; color: #333; border: 1px solid #e0e0e0; }
+  .content td { padding: 8px 14px; border: 1px solid #e8e8e8; color: #444; }
+  .content tr:nth-child(even) td { background: #fafafa; }
+  .content code { background: #f0f0f0; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; color: #e74c3c; }
+  .content img { max-width: 100%; border-radius: 8px; margin: 16px 0; }
+  .glossary-link { color: #0066cc; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
+  .glossary-link:hover { color: #004499; text-decoration-style: solid; }
+  .nav-links { display: flex; justify-content: space-between; margin-top: 48px; padding-top: 24px; border-top: 1px solid #eee; }
+  .nav-links a { color: #0066cc; text-decoration: none; font-size: 0.95em; }
+  .nav-links a:hover { text-decoration: underline; }
+  @media (max-width: 768px) {
+    .main { padding: 24px 16px; }
+    .content { padding: 24px 20px; border-radius: 8px; }
+    .content h1 { font-size: 1.3em; }
+    .content h2 { font-size: 1.2em; }
+    .nav-links { flex-direction: column; gap: 12px; }
+  }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+
+  .site-header { background: #1a1a2e; color: #fff; position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+  .navbar { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; min-height: 56px; gap: 16px; }
+  .navbar .brand { color: #4fc3f7; text-decoration: none; font-weight: 700; font-size: 1.02em; white-space: nowrap; }
+  .navbar .brand:hover { color: #fff; }
+  .topnav { display: flex; align-items: center; gap: 2px; }
+  .topnav > a, .topnav .dropbtn { color: #ccc; text-decoration: none; font-size: 0.92em; padding: 8px 12px; border-radius: 6px; cursor: pointer; background: none; border: none; font-family: inherit; line-height: 1.6; display: inline-flex; align-items: center; gap: 4px; }
+  .topnav > a:hover, .topnav > a.active, .topnav .dropbtn:hover, .topnav .dropbtn.active { color: #fff; background: rgba(255,255,255,0.12); }
+  .dropdown { position: relative; }
+  .dropdown-panel { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.18); padding: 18px 22px; gap: 26px; z-index: 9999; min-width: 900px; }
+  .dropdown:hover .dropdown-panel, .dropdown.open .dropdown-panel { display: flex; }
+  .dropdown-panel .col { min-width: 150px; }
+  .dropdown-panel h4 { font-size: 0.78em; color: #1a1a2e; margin: 16px 0 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .dropdown-panel .col > h4:first-child { margin-top: 0; }
+  .dropdown-panel a { display: block; padding: 3px 0; color: #444; text-decoration: none; font-size: 0.9em; white-space: nowrap; }
+  .dropdown-panel a:hover { color: #0066cc; text-decoration: underline; }
+  .dropdown-panel a.active, .dropdown-panel h4.active { color: #0066cc; font-weight: 600; }
+  .dropdown-panel a.new::after, .articles a.new::after { content: "NEW"; display: inline-block; margin-left: 6px; padding: 0 6px; font-size: 10px; line-height: 1.5; font-weight: 700; color: #1a1a2e; background: #4fc3f7; border-radius: 8px; vertical-align: middle; }
+  .menu-toggle { display: none; background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; padding: 4px 8px; line-height: 1; }
+  .main { max-width: 1000px; }
+  @media (max-width: 767px) {
+    .menu-toggle { display: block; }
+    .navbar { flex-wrap: wrap; padding: 0 16px; }
+    .topnav { display: none; width: 100%; flex-direction: column; align-items: stretch; padding: 4px 4px 16px; }
+    .topnav.open { display: flex; }
+    .dropdown { width: 100%; }
+    .dropdown-panel { position: static; transform: none; min-width: 0; width: 100%; box-shadow: none; border: none; border-radius: 0; background: #22223b; padding: 4px 4px 8px; flex-direction: column; gap: 0; }
+    .dropdown-panel .col { width: 100%; min-width: 0; }
+    .dropdown-panel h4 { color: #4fc3f7; margin-top: 12px; }
+    .dropdown-panel a { color: #ccc; }
+    .topnav > a, .topnav .dropbtn { width: 100%; text-align: left; padding: 10px 12px; }
+  }
+  .footer { margin-top: 48px; text-align: center; color: #999; font-size: 0.85em; border-top: 1px solid #e0e0e0; padding-top: 24px; }
+  .footer a { color: #0066cc; text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Case Study: A 13-Page Tool Site Earned 102 Verified AI Crawler Visits in 7 Days",
+  "description": "A small tool site, about two weeks old, recorded 102 Cloudflare-verified AI crawler visits in seven days. What it shipped, what the data shows, and the two problems still open.",
+  "author": { "@type": "Person", "name": "Junfeng Lu", "url": "https://geo010.com/about.html#author" },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://geo010.com/cases/tool-site-ai-discovery.html" },
+  "publisher": { "@type": "Organization", "name": "GEO Encyclopedia", "url": "https://geo010.com" },
+  "inLanguage": "en"
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can a brand-new small site be visited by AI crawlers?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. This 13-page tool site, about two weeks old, recorded 102 Cloudflare-verified AI crawler visits in seven days, Nov 23–30, 2026. Discovery does not require a large or old domain." }
+    },
+    {
+      "@type": "Question",
+      "name": "What structured data did the tool pages use?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Each tool page carried WebApplication, Offer and FAQPage schema; each guide page carried Article and FAQPage. Markup supports extraction, but is not itself a traffic guarantee." }
+    },
+    {
+      "@type": "Question",
+      "name": "Did verified crawls turn into search clicks?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Google Search Console reported 0 clicks, 87 impressions and an average position of 66.9 for the same window. Crawling and ranking are different stages." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the site's main unresolved problem?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The homepage has only 331 words after tags are stripped, and indexing of the newest pages is not yet confirmed. Both are listed as next steps rather than hidden." }
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://geo010.com/" },
+    { "@type": "ListItem", "position": 2, "name": "VIII. Case Studies", "item": "https://geo010.com/case-studies.html" },
+    { "@type": "ListItem", "position": 3, "name": "Tool Site AI Discovery", "item": "https://geo010.com/cases/tool-site-ai-discovery.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="layout">
+  <header class="site-header">
+    <div class="navbar">
+      <a class="brand" href="../index.html">&#x1F4D6; GEO Notes</a>
+      <nav class="topnav" id="topnav">
+        <a href="../index.html" data-nav="home">Home</a>
+        <a href="../fundamentals/what-is-geo.html" data-nav="what">What is GEO</a>
+        <div class="dropdown" data-nav="chapters">
+          <button class="dropbtn" type="button">Chapters &#x25BE;</button>
+          <div class="dropdown-panel">
+            <div class="col">
+              <h4>I. Fundamentals</h4>
+              <a href="../fundamentals/what-is-geo.html">What is GEO?</a>
+              <a href="../fundamentals/seo-vs-geo.html">Is SEO Dead?</a>
+              <a href="../fundamentals/eeat-trust-mechanism.html">E-E-A-T Trust</a>
+              <a href="../fundamentals/llms-txt-guide.html">LLMs.txt Guide</a>
+              <a href="../fundamentals/answer-assetization.html">Answer Assetization</a>
+              <a href="../fundamentals/ai-vs-traditional-search.html">AI vs Traditional Search</a>
+              <a href="../fundamentals/geo-quick-start-checklist.html">GEO Quick Start Checklist</a>
+              <h4>II. Metrics</h4>
+              <a href="../metrics/citation-share.html">Citation Share</a>
+              <a href="../metrics/entity-density.html">Entity Density</a>
+              <a href="../metrics/sheep-framework.html">SHEEP Framework</a>
+              <a href="../metrics/competitive-ai-analysis.html" class="new">Competitive AI Analysis</a>
+              <h4>&#x1F4AC; Community</h4>
+              <a href="../community.html">Community Home</a>
+              <a href="../community/what-is-json-ld.html">What is JSON-LD?</a>
+              <a href="../community/geo-content-template.html">The GEO Content Template</a>
+              <a href="../community/one-week-geo-readiness.html">One-Week GEO Readiness</a>
+              <a href="../community/two-week-crawler-data.html">Two-Week Crawler Data</a>
+              <a href="../community/geo-impact-attribution-new-site.html">Crawler Impact &amp; Launch Checklist</a>
+            </div>
+            <div class="col">
+              <h4>III. Models</h4>
+              <a href="../models/3c-optimization-model.html">3C Model</a>
+              <a href="../models/geo-evolution.html">GEO Evolution</a>
+              <a href="../models/source-authority.html">Source Authority</a>
+              <a href="../models/geo-vs-aeo.html" class="new">GEO vs AEO</a>
+              <h4>IV. Content</h4>
+              <a href="../content/eeat-in-geo.html">E-E-A-T in GEO</a>
+              <a href="../content/knowledge-entropy.html">Knowledge Entropy</a>
+              <a href="../content/backlinks-in-geo.html">Backlinks in GEO</a>
+              <a href="../content/source-matrix-strategy.html" class="new">Source Matrix</a>
+              <a href="../content/topical-authority.html">Topical Authority</a>
+              <a href="../content/content-freshness.html">Content Freshness</a>
+              <a href="../content/multimodal-content.html">Multimodal Content</a>
+              <a href="../content/question-driven-strategy.html">Question-Driven Strategy</a>
+              <a href="../content/local-geo-longtail.html">Local GEO</a>
+            </div>
+            <div class="col">
+              <h4>V. Technical</h4>
+              <a href="../technical/schema-markup-guide.html">Schema Markup</a>
+              <a href="../technical/llms-txt-advanced.html">LLMs.txt Advanced</a>
+              <a href="../technical/entity-knowledge-graph.html">Entity &amp; Knowledge Graph</a>
+              <a href="../technical/ai-crawler-management.html">AI Crawler Management</a>
+              <a href="../technical/track-ai-citations.html">Track AI Citations</a>
+              <a href="../technical/geo-tools-review.html">Tools Review</a>
+              <a href="../technical/per-engine-optimization.html" class="new">Per-Engine Optimization</a>
+            </div>
+            <div class="col">
+              <h4>VI. Brand</h4>
+              <a href="../brand/brand-as-source.html">Brand as Source</a>
+              <a href="../brand/eeat-brand-implementation.html">EEAT Brand</a>
+              <a href="../brand/crisis-pr-geo.html">Crisis PR</a>
+              <a href="../brand/ai-hallucination-protection.html" class="new">Hallucination Protection</a>
+              <a href="../brand/multi-brand-geo.html">Multi-Brand</a>
+              <a href="../brand/ecommerce-geo.html">E-Commerce</a>
+              <a href="../brand/b2b-brand-geo.html">B2B Brand</a>
+              <h4>VII. Industry</h4>
+              <a href="../industry/local-services-geo.html">Local Services</a>
+              <a href="../industry/manufacturing-geo.html">Manufacturing</a>
+              <a href="../industry/saas-geo.html">SaaS</a>
+              <a href="../industry/ecommerce-product-geo.html">E-commerce Products</a>
+            </div>
+            <div class="col">
+              <h4>VIII. Cases</h4>
+              <a href="verified-crawler-audit.html" class="new">Verified Crawler Audit</a>
+              <a href="tool-site-ai-discovery.html" class="new active">13-Page Tool Site Discovery</a>
+              <a href="zero-ai-crawls-baseline.html" class="new">Zero AI Crawls Baseline</a>
+              <a href="tool-site-launch-audit.html">Tool Site Launch Audit</a>
+              <a href="zero-to-one-roadmap.html">Zero to One</a>
+              <a href="full-process-case.html">Full Case Study</a>
+              <a href="geo-ai-audit.html">AI-Readiness Audit</a>
+              <a href="black-hat-prevention.html">Black Hat Prevention</a>
+              <a href="what-ai-assistants-say-citation-share.html">AI Answers: Citation Share</a>
+              <a href="what-ai-assistants-say-entity-density.html">AI Answers: Entity Density</a>
+              <a href="geo-timeline.html" class="new">GEO Timeline</a>
+              <a href="why-ai-answers-vary.html" class="new">Why AI Answers Vary</a>
+              <h4>IX. Data</h4>
+              <a href="../data/core-metrics-system.html">Core Metrics</a>
+              <a href="../data/crawler-behavior-data.html">Crawler Behavior Data</a>
+              <a href="../data/data-dashboard-setup.html">Data Dashboard</a>
+            </div>
+          </div>
+        </div>
+        <a href="../community.html" data-nav="community">Community</a>
+        <a href="../glossary.html" data-nav="glossary">Glossary</a>
+        <a href="../about.html" data-nav="about">About</a>
+        <a href="../contact.html" data-nav="contact">Contact</a>
+        <a href="../privacy.html" data-nav="privacy">Privacy</a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-label="Menu" data-toggle="nav">&#x2630;</button>
+    </div>
+  </header>
+  <div class="main">
+    <div class="content">
+      <div class="breadcrumb"><a href="../index.html">Home</a> › <a href="../case-studies.html">VIII. Case Studies</a> › Tool Site AI Discovery</div>
+
+<div class="article-meta"><span>By <a href="../about.html">Junfeng Lu</a></span><span>·</span><span>Published: 2026-11-30</span><span>·</span><span>First-party measurement, 7-day window Nov 23–30, 2026</span></div>
+
+<h1>Case Study: A 13-Page Tool Site Earned 102 Verified AI Crawler Visits in 7 Days</h1>
+
+<p>Small sites are told to wait. Wait for authority, wait for backlinks, wait for age, wait until there is "enough content" before Generative Engine Optimization (GEO) matters. This case study is a counter-example with numbers attached. The site in question — whatcanweknow.com, a small calculator and guide tool site — was about two weeks old when it recorded <strong>102 Cloudflare-verified AI crawler visits</strong> in seven days.</p>
+
+<p>The domain is named here as the subject of the audit. No link is published to it, and this page is a structural example rather than cross-promotion. The question is narrow and useful: can a brand-new, small site be discovered by AI crawlers at all, and what did its first week actually look like?</p>
+
+<blockquote><strong>Disclosure and data definitions.</strong> The site was built by the same author as GEO Encyclopedia; no client work is involved. <strong>Counts are requests, not sessions or unique visitors.</strong> <strong>Categories are Cloudflare-verified via <code>verifiedBotCategory</code>, not derived from user-agent strings.</strong> All figures are first-party, from a 7-day window, Nov 23–30, 2026. Source: Cloudflare Analytics API / Google Search Console, 7-day window Nov 23–30, 2026.</blockquote>
+
+<h2>I. What Was Shipped</h2>
+
+<p>The site was deliberately small. Its sitemap held <strong>13 URLs</strong>, up from 10 a week earlier. In that single week the publisher batch-shipped three calculator tool pages and two how-to guides. That release rhythm — a small cluster arriving together rather than one post at a time — is the main change worth noting, because it is the only variable that moved during the window.</p>
+
+<p>Each tool page carried structured data of the same shape: <code>WebApplication</code> to describe the tool, <code>Offer</code> to state that it is free to use, and <code>FAQPage</code> to expose common questions as typed answers. Each guide page carried <code>Article</code> and <code>FAQPage</code>. The intent was not to impress a validator. It was to make each URL unambiguous: what the page is, what it does, and which questions it answers.</p>
+
+<p>That is a modest technical base. There was no large content library, no established link profile and no long history. Which is exactly why the traffic figure is interesting.</p>
+
+<h2>II. The Seven-Day Data</h2>
+
+<p>Every figure below is a request count from the Cloudflare Analytics API for the same window.</p>
+
+<div class="table-wrap"><table>
+  <thead><tr><th>Category</th><th>Requests</th><th>Note</th></tr></thead>
+  <tbody>
+    <tr><td>AI Crawler (verified)</td><td>102</td><td>Verified AI crawler requests</td></tr>
+    <tr><td>Search Engine Crawler (verified)</td><td>236</td><td>Traditional search indexing</td></tr>
+    <tr><td>Humans / unverified</td><td>9,860</td><td>Readers, scanners and failed verification</td></tr>
+    <tr><td><strong>Total requests</strong></td><td><strong>10,246</strong></td><td>All requests in the window</td></tr>
+  </tbody>
+</table></div>
+
+<p><small>Source: Cloudflare Analytics API / Google Search Console, 7-day window Nov 23–30, 2026. Counts are requests; categories are Cloudflare-verified, not UA strings.</small></p>
+
+<p>The obvious reading is that a two-week-old site is not invisible. 102 verified AI crawler visits over seven days is roughly a steady trickle, not a flood — but it is a real, checkable signal from machines that were allowed to be there. The less obvious reading is in the ratio: verified search-engine crawling (236) was only a little more than twice the AI figure, while human and unverified traffic (9,860) dominated the total. The site was busy, but most of that busyness was not a crawler of any kind.</p>
+
+<h2>III. Search Console Tells a Different Story</h2>
+
+<p>Discovery is not ranking. For the same seven days, Google Search Console reported:</p>
+
+<div class="table-wrap"><table>
+  <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Clicks</td><td>0</td></tr>
+    <tr><td>Impressions</td><td>87</td></tr>
+    <tr><td>Average position</td><td>66.9</td></tr>
+  </tbody>
+</table></div>
+
+<p><small>Source: Cloudflare Analytics API / Google Search Console, 7-day window Nov 23–30, 2026.</small></p>
+
+<p>Put plainly: 102 verified AI crawler visits and zero search clicks coexisted in the same week. That is not a contradiction. A crawler fetching a page and a search engine surfacing that page to a user are separate stages, governed by separate systems. It is, however, a useful warning against treating a rising crawl line as proof that a site is "working." The honest summary is that machines found the site; people had not yet clicked through from search.</p>
+
+<h2>IV. Why a Small Site Gets Found at All</h2>
+
+<p>Three properties of this build plausibly help discovery, though this audit cannot separate their individual effects:</p>
+
+<ul>
+  <li><strong>One intent per URL.</strong> Each calculator targets one calculation; each guide targets one question. There is no catch-all page competing with its own children.</li>
+  <li><strong>Typed, visible answers.</strong> The <code>FAQPage</code> markup mirrors questions that also appear on the page, so markup and prose agree rather than contradict.</li>
+  <li><strong>A real publication event.</strong> Five new URLs in one week gives crawlers a reason to return and a fresh set of entry points to follow.</li>
+</ul>
+
+<p>None of these is exotic. They are the ordinary consequences of shipping small, clear pages with consistent structure — which is the encouraging part. A site does not need a large budget to be machine-readable; it needs to stop being ambiguous.</p>
+
+<h2>V. Reading the Batch-Shipping Decision</h2>
+
+<p>The most transferable choice in this build is the release rhythm. The publisher moved the sitemap from 10 to 13 URLs in one week by shipping a cluster — three calculators and two guides — rather than dribbling out a single page and waiting. There are two reasons a cluster is easier for a new site to be discovered.</p>
+
+<p>First, a batch creates a coherent topical signal at once. Five new URLs about related calculations and how-to questions give a crawler a dense little neighborhood to walk: one page links to its siblings, and the guide pages answer the questions the calculators raise. A single isolated page has no such neighborhood. Second, a batch produces a clear before-and-after in the logs. When a week contains one event, the following week's crawl data can be read against it without untangling a dozen overlapping changes.</p>
+
+<p>That second point is a measurement virtue, not a ranking trick. The verified count of 102 is interesting partly because the site changed in a legible way. Had the publisher shipped one page per day on an unpredictable schedule, the same 102 would be much harder to attribute to anything. This does not prove the batch caused the crawls — correlation is not attribution, and the site had no control group — but it does make the number interpretable rather than merely observed.</p>
+
+<p>The practical lesson is modest: when a small site has something to say, say it as a connected group, and make the group small enough that its effect can still be read in the data. That is a publishing discipline any operator can adopt without a budget.</p>
+
+<h2>VI. The Honest Part: Two Open Problems</h2>
+
+<p>A case study that only reports the favorable number is an advertisement. Two items are explicitly unresolved:</p>
+
+<div class="table-wrap"><table>
+  <thead><tr><th>Issue</th><th>Observed</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>Thin homepage</td><td>331 words after stripping tags</td><td>To fix — the most-linked page carries the least text</td></tr>
+    <tr><td>New-page indexing</td><td>Not yet confirmed for the batch shipped this week</td><td>Next step — verify the five new URLs are indexed</td></tr>
+  </tbody>
+</table></div>
+
+<p><small>Source: Cloudflare Analytics API / Google Search Console, 7-day window Nov 23–30, 2026.</small></p>
+
+<p>The homepage figure matters because it is the page most likely to be linked and the first stop for a reader or a model deciding whether a site is substantive. 331 words is thin. It is recorded here as a known weakness, not smoothed over. The second item is procedural: crawling a page is not the same as indexing it, and the five new URLs need a direct check before anyone claims the release "worked."</p>
+
+<p>There is also a scope limit. This is one site, one week, one verification provider, and no control group. The 102 is a baseline to measure against, not a benchmark to copy. Re-run the same query next week before describing a trend.</p>
+
+<hr>
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>Can a brand-new small site be visited by AI crawlers?</h3>
+<p>Yes. This 13-page tool site, about two weeks old, recorded 102 Cloudflare-verified AI crawler visits in seven days, Nov 23–30, 2026. Source: Cloudflare Analytics API / Google Search Console, 7-day window Nov 23–30, 2026.</p>
+
+<h3>What structured data did the tool pages use?</h3>
+<p>Each tool page carried <code>WebApplication</code>, <code>Offer</code> and <code>FAQPage</code>; each guide carried <code>Article</code> and <code>FAQPage</code>. Markup supports extraction but is not a traffic guarantee.</p>
+
+<h3>Did verified crawls turn into search clicks?</h3>
+<p>No. Search Console reported 0 clicks, 87 impressions and an average position of 66.9 for the same window. Crawling and ranking are different stages.</p>
+
+<h3>What is the site's main unresolved problem?</h3>
+<p>The homepage has only 331 words after tags are stripped, and indexing of the newest pages is not yet confirmed. Both are listed as next steps rather than hidden.</p>
+
+<div class="nav-links">
+        <a href="verified-crawler-audit.html">← Verified Crawler Audit</a>
+        <a href="../case-studies.html">📖 Case Studies</a>
+        <a href="zero-ai-crawls-baseline.html">Zero AI Crawls Baseline →</a>
+      </div>
+    </div>
+    <div class="footer">
+      <p>GEO Encyclopedia · VIII. Case Studies</p>
+      <p><a href="../about.html">About</a> · <a href="../contact.html">Contact</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap.xml</a></p>
+    </div>
+  </div>
+</div>
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3QR6VvmXkab0M8Cu",ck:"3QR6VvmXkab0M8Cu"})</script>
+
+
+
+
+
+<script>
+(function(){
+  var tog = document.querySelector('[data-toggle="nav"]');
+  if (tog) {
+    tog.addEventListener('click', function(){
+      var nav = document.getElementById('topnav');
+      if (nav) { nav.classList.toggle('open'); }
+    });
+  }
+  document.querySelectorAll('.topnav .dropbtn').forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      this.parentElement.classList.toggle('open');
+    });
+  });
+  var seg = (location.pathname || '/').split('/').filter(Boolean);
+  var r = (seg[0] || 'index.html');
+  var chapterDirs = ['fundamentals','metrics','models','content','technical','brand','industry','cases','data'];
+  var key;
+  if (r === 'what-is-geo.html') { key = 'what'; }
+  else if (chapterDirs.indexOf(r) !== -1) { key = 'chapters'; }
+  else if (r === 'index.html' || r === '') { key = 'home'; }
+  else { key = r.replace('.html', ''); }
+  var t = document.querySelector('.topnav [data-nav="' + key + '"]');
+  if (t) {
+    if (t.classList.contains('dropdown')) {
+      var db = t.querySelector('.dropbtn');
+      if (db) { db.classList.add('active'); }
+    } else {
+      t.classList.add('active');
+    }
+  }
+})();
+</script></body>
+</html>

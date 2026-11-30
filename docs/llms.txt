@@ -118,7 +118,7 @@ Source: https://geo010.com/cases/zero-to-one-roadmap.html
 
 ## VIII. Case Studies
 
-- [VIII. Case Studies — Chapter Overview](https://geo010.com/case-studies.html): What the chapter covers and the full list of its 9 articles.
+- [VIII. Case Studies — Chapter Overview](https://geo010.com/case-studies.html): What the chapter covers and the full list of its 12 articles.
 - [How to Start GEO from Zero?](https://geo010.com/cases/zero-to-one-roadmap.html): Complete 3-month launch roadmap with milestones.
 - [A 12-Week GEO Launch, Documented](https://geo010.com/cases/full-process-case.html): First-party 12-week log — 4,115 crawler requests, 18 commits, one measured citation, and the interventions that produced nothing.
 - [What is a GEO AI-Readiness Audit?](https://geo010.com/cases/geo-ai-audit.html): How GEO Notes audited its own AI-readiness across discovery, measurement, structured data, trust and canonicalization.
@@ -128,6 +128,9 @@ Source: https://geo010.com/cases/zero-to-one-roadmap.html
 - [A Realistic GEO Timeline: What to Expect When](https://geo010.com/cases/geo-timeline.html): The honest stages of GEO — crawl readiness, visibility, and category position — with observed 2-4 week and 3-6 month milestones from real programs.
 - [Why AI Answers Vary: What You Can Control](https://geo010.com/cases/why-ai-answers-vary.html): Engine drift, updates, randomness, and changing query intent — and why a citation baseline survives answers that differ day to day.
 - [Tool Site Launch Audit: Eight Pages, Full Schema, 102 Real Crawlers](https://geo010.com/cases/tool-site-launch-audit.html): Eight pages, JSON-LD on every page, 4,694 words: a tool site audited against verified-bot data. 16,545 requests, 102 real AI crawls.
+- [How This Site Measured 243 Verified AI Crawler Visits in 7 Days](https://geo010.com/cases/verified-crawler-audit.html): geo010.com's own seven-day audit using Cloudflare verifiedBotCategory — 243 verified AI visits (200 AI Crawler, 44 AI Search, 3 AI Assistant), the Worker + D1 stack, and why user-agent strings were never counted.
+- [A 13-Page Tool Site Earned 102 Verified AI Crawler Visits in 7 Days](https://geo010.com/cases/tool-site-ai-discovery.html): A two-week-old tool site discovered by AI crawlers — 102 verified AI crawls, structured data per page, and two honest open problems.
+- [Zero AI Crawls: Baseline Audit of a 28-Page Site](https://geo010.com/cases/zero-ai-crawls-baseline.html): A three-week-old site with zero verified AI crawls — an honest control group, three diagnosed causes (broken sitemap entry, default robots template, no llms.txt), and a fix playbook.
 
 ## IX. Data & Formulas
 
