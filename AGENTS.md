@@ -54,7 +54,7 @@ GEOhtml/
   - 表格: 交替行背景 `tr:nth-child(even)`; 媒介查询断点: `768px`
 - **JSON-LD**: 必须放在 `<head>` 中（勿放 body 底部）。每页含 `Article`/`FAQPage` 等 schema；首页含 `WebSite` + `Organization` + `ItemList`
 - **RSS 发现**: 每个页面 `<head>` 的 canonical 之后须有
-  `<link rel="alternate" type="application/rss+xml" title="GEO Encyclopedia RSS" href="https://geo010.com/feed.xml">`
+  `<link rel="alternate" type="application/rss+xml" title="GEO Notes RSS" href="https://geo010.com/feed.xml">`
 - **JS**: 除各页的 51.la 统计脚本（`LA.init`）与侧边栏折叠脚本外不写其他 JS；**绝不删除或修改 51.la 统计脚本**
 - **布局**: `div.layout` > `nav.sidebar` + `div.main` > `div.content`
   - 侧边栏 240px sticky；内容区 max-width 800px 居中；当前页高亮 `class="active"`
@@ -64,7 +64,7 @@ GEOhtml/
 ### 内容规范
 
 - **语言**: 全英文（en）。术语首次出现附全称括号，如 "Generative Engine Optimization (GEO)"
-- **品牌名**: 固定为 **GEO Encyclopedia**（title/og/JSON-LD/feed 统一），不用中文名
+- **品牌名**: 固定为 **GEO Notes**（title/og/JSON-LD/feed 统一），不用中文名
 - **风格**: 对话式、案例驱动、段落精短（每段不超过 6 行）；重要数据标注来源，用表格对比
 - **标题命名**: 章标题 `I. Fundamentals` 等罗马数字；文章标题简短有力
 
