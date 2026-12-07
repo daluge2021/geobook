@@ -119,7 +119,7 @@
   "author": { "@type": "Person", "name": "Junfeng Lu", "url": "https://geo010.com/about.html#author" },
   "publisher": { "@type": "Organization", "name": "GEO Notes", "url": "https://geo010.com" },
   "datePublished": "2026-01-15",
-  "dateModified": "2026-11-13",
+  "dateModified": "2026-12-07",
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://geo010.com/content/content-freshness.html" },
   "url": "https://geo010.com/content/content-freshness.html",
   "image": "https://geo010.com/og-image.png",
@@ -283,7 +283,7 @@
     <div class="content">
       <div class="breadcrumb"><a href="../index.html">Home</a> › <a href="../content-strategy.html">IV. Content Strategy</a> › How Important is Content Freshness for GEO?</div>
 
-<div class="article-meta"><span>By <a href="../about.html">Junfeng Lu</a></span><span>·</span><span>Updated: 2026-11-13</span><span>·</span><span>All data is linked to <a href="../about.html">verifiable sources</a></span></div>
+<div class="article-meta"><span>By <a href="../about.html">Junfeng Lu</a></span><span>·</span><span>Updated: 2026-12-07</span><span>·</span><span>All data is linked to <a href="../about.html">verifiable sources</a></span></div>
 
 <h1>Content Freshness and Timeliness Strategy — How Much Does AI Care About "New" Content?</h1>
 
@@ -485,6 +485,43 @@
 <p>What we can say with confidence is narrower and still useful: a stale <code>dateModified</code> is a self-inflicted wound. If a page was materially edited and the date still says last year, every downstream system that checks freshness is reading a false statement. We now keep the visible "Updated" line and the JSON-LD <code>dateModified</code> in sync across all 76 pages, and you can verify it by viewing source on any of them.</p>
 
 <blockquote><strong>Method and limits:</strong> daily totals from Worker logs, 4–19 August 2026. Correlation only — no controlled comparison, and the sample is one site over two weeks.</blockquote>
+
+<hr>
+
+<h2>What 90 Days of Search Data Say About This Page Itself</h2>
+
+<p>The freshness advice in this article is easier to give than to verify on the page giving it. So here is our own number, with the window and the source attached. Over a 90-day window this page earned <strong>1 click from 423 impressions</strong>, a 0.2% CTR at an average position of 44.4.</p>
+
+<div class="table-wrap"><table>
+  <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Clicks</td><td>1</td></tr>
+    <tr><td>Impressions</td><td>423</td></tr>
+    <tr><td>Click-through rate (CTR)</td><td>0.2%</td></tr>
+    <tr><td>Average position</td><td>44.4</td></tr>
+  </tbody>
+</table></div>
+
+<p><small>Source: Google Search Console, 90-day window Sep 8 &ndash; Dec 7, 2026, single-page filter for <code>/content/content-freshness.html</code>. Pulled 2026-12-07 via <code>gsc_page_window.py --days 90</code>. GSC reports search-result clicks and impressions, not AI citations.</small></p>
+
+<p>The query breakdown is more instructive than the totals. The broad head term "content freshness" produced 210 impressions at an average position of 79.0 — surfaced deep, almost never chosen. Two question-shaped queries, "do ai engines prefer fresh content or evergreen content" (position 2.3) and "does content freshness actually matter for ai citations" (position 1.0), ranked near the top but drew only 3 and 1 impressions respectively.</p>
+
+<div class="table-wrap"><table>
+  <thead><tr><th>Query</th><th>Impressions</th><th>Avg. position</th></tr></thead>
+  <tbody>
+    <tr><td>content freshness</td><td>210</td><td>79.0</td></tr>
+    <tr><td>content freshness en seo</td><td>9</td><td>86.0</td></tr>
+    <tr><td>do ai engines prefer fresh content or evergreen content</td><td>3</td><td>2.3</td></tr>
+    <tr><td>does content freshness actually matter for ai citations</td><td>1</td><td>1.0</td></tr>
+    <tr><td>content freshness google</td><td>1</td><td>100.0</td></tr>
+  </tbody>
+</table></div>
+
+<p><small>Source: Google Search Console, same 90-day window and page filter. Top five queries by impressions; clicks were zero for each.</small></p>
+
+<p>Read together with the <a href="backlinks-geo-first-party-evidence.html">90-day backlinks data</a>, the pattern repeats: high impressions on a broad term do not convert, while precise questions rank well but have almost no demand behind them. That is a search-side observation. It does not measure whether AI engines cite this page, and a position of 44.4 is not evidence that freshness "works" or "fails" — it is the honest baseline of one page in one window.</p>
+
+<blockquote><strong>Honest limits:</strong> one page, one 90-day window (Sep 8 &ndash; Dec 7, 2026), one data source. Single-digit click counts move on noise; a 7-day pull over Nov 29 &ndash; Dec 6, 2026 showed 1 click / 40 impressions / position 46.7 for this page, which differs from the 90-day average for ordinary reasons of window length. No claim of causation is made here.</blockquote>
 
       <div class="nav-links">
         <a href="topical-authority.html">← Topical Authority</a>

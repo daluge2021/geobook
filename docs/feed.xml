@@ -3,10 +3,17 @@
 <channel>
   <title>GEO Notes</title>
   <link>https://geo010.com</link>
-  <description>68 in-depth articles on Generative Engine Optimization, from fundamentals to implementation. Master the GEO playbook for AI-era brand growth.</description>
+  <description>69 in-depth articles on Generative Engine Optimization, from fundamentals to implementation. Master the GEO playbook for AI-era brand growth.</description>
   <language>en</language>
   <atom:link href="https://geo010.com/feed.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Backlinks for GEO: What First-Party Query Data Actually Shows</title>
+    <link>https://geo010.com/content/backlinks-for-geo-query-data.html</link>
+    <guid>https://geo010.com/content/backlinks-for-geo-query-data.html</guid>
+    <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+    <description>First-party Google Search Console query data for backlinks for geo, backlinks geo and geo backlink: which page caught them, why they were found but not clicked, and what 7/28/90-day windows actually show.</description>
+  </item>
   <item>
     <title>How This Site Measured 243 Verified AI Crawler Visits in 7 Days (No UA Guesswork)</title>
     <link>https://geo010.com/cases/verified-crawler-audit.html</link>

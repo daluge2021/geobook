@@ -1,6 +1,6 @@
 # GEO Notes — Generative Engine Optimization (GEO)
 
-> Generative Engine Optimization — the complete knowledge system for helping brands get recommended and cited by AI. 68 in-depth articles across 9 chapters, a chapter overview page per chapter, plus a Community hub, from fundamentals to real-world case studies. Written and maintained by Junfeng Lu, editor and publisher.
+> Generative Engine Optimization — the complete knowledge system for helping brands get recommended and cited by AI. 69 in-depth articles across 9 chapters, a chapter overview page per chapter, plus a Community hub, from fundamentals to real-world case studies. Written and maintained by Junfeng Lu, editor and publisher.
 
 ## Quick Answers (AI-Priority Citations)
 
@@ -79,6 +79,7 @@ Source: https://geo010.com/cases/zero-to-one-roadmap.html
 - [What is Knowledge Entropy?](https://geo010.com/content/knowledge-entropy.html): Why fragmented content loses to consolidated answer assets.
 - [How Do Backlinks Work in GEO?](https://geo010.com/content/backlinks-in-geo.html): How link signals feed AI source selection.
 - [Backlinks in GEO: What 90 Days of First-Party Search Data Actually Shows](https://geo010.com/content/backlinks-geo-first-party-evidence.html): The same backlinks question tested against 90 days of own-site Search Console data — impressions, clicks and position, with honest attribution limits.
+- [Backlinks for GEO: What First-Party Query Data Actually Shows](https://geo010.com/content/backlinks-for-geo-query-data.html): Query-level first-party data on the backlinks-for-geo cluster — which page caught each query and why the queries were found but not clicked.
 - [The Source Matrix Strategy: Planning Every Type of Digital Real Estate](https://geo010.com/content/source-matrix-strategy.html): Owning the four linked corporate assets — owned site, community answers, directories, guest placements — that AI retrieves and cross-verifies.
 - [What is Topical Authority?](https://geo010.com/content/topical-authority.html): Building depth so AI treats you as a category authority.
 - [How Important is Content Freshness for GEO?](https://geo010.com/content/content-freshness.html): How updated content improves AI citation likelihood.

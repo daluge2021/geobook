@@ -184,8 +184,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://geo010.com/content/backlinks-for-geo-query-data.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://geo010.com/content/content-freshness.html</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -240,7 +246,7 @@
   </url>
   <url>
     <loc>https://geo010.com/technical/ai-crawler-management.html</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -509,7 +515,7 @@
   </url>
   <url>
     <loc>https://geo010.com/community/two-week-crawler-data.html</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

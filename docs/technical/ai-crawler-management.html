@@ -13,22 +13,22 @@
 <meta charset="UTF-8">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Crawler Management and Crawl Optimization - GEO Notes</title>
-<meta name="description" content="Learn how to manage AI crawlers including GPTBot, Google-Extended, PerplexityBot. Covers the 4 core differences from search crawlers, optimization directions, and monthly checklists.">
+<title>AI Crawler Optimization: What 7 Days of Verified Crawl Logs Show - GEO Notes</title>
+<meta name="description" content="AI crawler optimization (AI crawl optimisation) backed by first-party data: 218 verified AI crawler visits in 7 days, the verifiedBotCategory method, robots.txt rules, and a practical checklist.">
 <link rel="canonical" href="https://geo010.com/technical/ai-crawler-management.html"/>
 <link rel="alternate" type="application/rss+xml" title="GEO Notes RSS" href="https://geo010.com/feed.xml">
-<meta property="og:title" content="AI Crawler Management and Crawl Optimization - GEO Notes"/>
-<meta property="og:description" content="Learn how to manage AI crawlers including GPTBot, Google-Extended, PerplexityBot. Covers the 4 core differences from search crawlers, optimization directions, and monthly checklists."/>
+<meta property="og:title" content="AI Crawler Optimization: What 7 Days of Verified Crawl Logs Show - GEO Notes"/>
+<meta property="og:description" content="AI crawler optimization backed by first-party data: 218 verified AI crawler visits in 7 days, the verifiedBotCategory method, robots.txt rules, and a practical checklist."/>
 <meta property="og:url" content="https://geo010.com/technical/ai-crawler-management.html"/>
 <meta property="og:type" content="article"/>
 <meta property="og:image" content="https://geo010.com/og-image.png"/>
 <meta property="og:locale" content="en_US"/>
 <meta property="og:site_name" content="GEO Notes"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="AI Crawler Management and Crawl Optimization - GEO Notes"/>
-<meta name="twitter:description" content="Learn how to manage AI crawlers including GPTBot, Google-Extended, PerplexityBot. Covers the 4 core differences from search crawlers, optimization directions, and monthly checklists."/>
+<meta name="twitter:title" content="AI Crawler Optimization: What 7 Days of Verified Crawl Logs Show - GEO Notes"/>
+<meta name="twitter:description" content="AI crawler optimization backed by first-party data: 218 verified AI crawler visits in 7 days, the verifiedBotCategory method, robots.txt rules, and a practical checklist."/>
 <meta name="twitter:image" content="https://geo010.com/og-image.png"/>
-<meta name="keywords" content="AI crawlers,GPTBot,Google-Extended,PerplexityBot,ClaudeBot,CCBot,KimiBot,crawl optimization,GEO,crawler management,robots.txt">
+<meta name="keywords" content="AI crawler optimization,AI crawl optimisation,AI crawlers,GPTBot,Google-Extended,PerplexityBot,ClaudeBot,CCBot,KimiBot,verifiedBotCategory,crawl optimization,GEO,crawler management,robots.txt">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; line-height: 1.9; color: #1a1a1a; background: #f5f5f5; }
@@ -110,11 +110,11 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "AI Crawler Management and Crawl Optimization — Let AI Efficiently Read Your Website",
-  "description": "Learn how to manage AI crawlers including GPTBot, Google-Extended, PerplexityBot. Covers the 4 core differences from search crawlers, optimization directions, and monthly checklists.",
+  "headline": "AI Crawler Optimization: What 7 Days of Verified Crawl Logs Show",
+  "description": "AI crawler optimization backed by first-party data: 218 verified AI crawler visits in 7 days, the verifiedBotCategory method, robots.txt rules, and a practical checklist.",
   "author": { "@type": "Person", "name": "Junfeng Lu", "url": "https://geo010.com/about.html#author" },
   "datePublished": "2026-01-15",
-  "dateModified": "2026-10-10",
+  "dateModified": "2026-12-07",
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://geo010.com/technical/ai-crawler-management.html" },
   "publisher": { "@type": "Organization", "name": "GEO Notes", "url": "https://geo010.com" },
   "inLanguage": "en"
@@ -292,7 +292,7 @@
     <div class="content">
       <div class="breadcrumb"><a href="../index.html">Home</a> › <a href="../technical-implementation.html">V. Technical</a> › AI Crawler Management</div>
 
-<div class="article-meta"><span>By <a href="../about.html">Junfeng Lu</a></span><span>·</span><span>Updated: 2026-10-10</span><span>·</span><span>This guide separates verified facts from vendor claims; external figures are linked to sources</span></div>
+<div class="article-meta"><span>By <a href="../about.html">Junfeng Lu</a></span><span>·</span><span>Updated: 2026-12-07</span><span>·</span><span>This guide separates verified facts from vendor claims; external figures are linked to sources</span></div>
 
 <h1>AI Crawler Management and Crawl Optimization — Let AI Efficiently "Read" Your Website</h1>
 
@@ -454,6 +454,35 @@
 <p>Investing effort in improving individual page quality is more effective than pursuing page quantity.</p>
 
 <p><strong>Every AI crawler visit is an "interview" — you need to convince it within a few seconds that your content is worth recommending to users.</strong></p>
+
+<hr>
+
+<h2>5. What Our Own Crawler Logs Show (verifiedBotCategory, 7 Days)</h2>
+
+<p>The four directions above are a framework. This section is the check against that framework: what our own server logs actually recorded, using the same method we recommend — Cloudflare's <code>verifiedBotCategory</code>, not user-agent strings.</p>
+
+<blockquote><strong>Why the method matters.</strong> A user-agent header is a claim; anyone can send <code>User-agent: GPTBot</code>. <code>verifiedBotCategory</code> is the crawler category Cloudflare assigns after verification. We count the verified category, so a spoofed GPTBot string cannot inflate the AI-crawler number. We document the full stack in <a href="../cases/verified-crawler-audit.html">our verified-crawler audit</a>.</blockquote>
+
+<div class="table-wrap"><table>
+  <thead><tr><th>verifiedBotCategory</th><th>Requests, 7-day window</th></tr></thead>
+  <tbody>
+    <tr><td>AI Search</td><td>122</td></tr>
+    <tr><td>AI Crawler</td><td>95</td></tr>
+    <tr><td>AI Assistant</td><td>1</td></tr>
+    <tr><td><strong>AI total (Search + Crawler + Assistant)</strong></td><td><strong>218</strong></td></tr>
+    <tr><td>Search Engine Crawler</td><td>1,562</td></tr>
+    <tr><td>Unverified / human</td><td>27,027</td></tr>
+    <tr><td>All requests</td><td>29,254</td></tr>
+  </tbody>
+</table></div>
+
+<p><small>Source: Cloudflare Analytics API, geo010.com, 7-day window Nov 29 &ndash; Dec 6, 2026. Pulled 2026-12-06 via <code>cf_pull.py --days 7</code>. Bot labels are Cloudflare's <code>verifiedBotCategory</code>; "unverified / human" is the residual bucket, not a claim that every request is a person.</small></p>
+
+<p>Three readings matter for crawl optimization. First, AI crawlers are a real but small share of traffic here: 218 verified AI visits against 29,254 total requests. If you optimize only for search crawlers, you are optimizing for the 1,562 search-engine requests and ignoring the 218 that decide whether an AI answer can cite you.</p>
+
+<p>Second, the AI visits split into <strong>different jobs</strong> — AI Search (122) dominates, AI Crawler (95) is close behind, AI Assistant (1) is marginal. They do not necessarily use the same retrieval path, which is why a single "allow GPTBot" rule is not a complete policy. Third, the residual bucket is large precisely because most requests are not verified bots; treat any dashboard that labels that bucket "AI traffic" with suspicion.</p>
+
+<blockquote><strong>Honest limits.</strong> This is one site, one 7-day window, and one vendor's verified-category classification. The counts show that crawlers arrived; they say nothing about whether the crawl produced a citation, and nothing about causation. Compare with the <a href="../cases/tool-site-ai-discovery.html">tool-site audit</a> (102 verified visits, 7 days) before generalizing. The numbers are a measurement of access, not proof of a ranking benefit.</blockquote>
 
       <div class="nav-links">
         <a href="entity-knowledge-graph.html">← Entity & Knowledge Graph</a>
