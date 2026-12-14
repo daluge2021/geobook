@@ -162,7 +162,7 @@
   </url>
   <url>
     <loc>https://geo010.com/content/backlinks-in-geo.html</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -186,6 +186,12 @@
   <url>
     <loc>https://geo010.com/content/backlinks-for-geo-query-data.html</loc>
     <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://geo010.com/content/ranking-drop-diagnosis.html</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -246,7 +252,7 @@
   </url>
   <url>
     <loc>https://geo010.com/technical/ai-crawler-management.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

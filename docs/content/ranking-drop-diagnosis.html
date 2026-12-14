@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HR83BY3KLG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HR83BY3KLG');
+</script>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Found but Not Clicked: Diagnosing GEO Ranking Drops - GEO Notes</title>
+<meta name="description" content="A first-party query-to-page method for diagnosing GEO ranking drops and found-but-not-clicked queries, tested on 5 real keyword clusters with 7-day GSC data and honest limits.">
+<link rel="canonical" href="https://geo010.com/content/ranking-drop-diagnosis.html"/>
+<link rel="alternate" type="application/rss+xml" title="GEO Notes RSS" href="https://geo010.com/feed.xml">
+<meta property="og:title" content="Found but Not Clicked: Diagnosing GEO Ranking Drops"/>
+<meta property="og:description" content="A query-to-page method for GEO ranking-drop triage, tested on five real keyword clusters with first-party Search Console data."/>
+<meta property="og:url" content="https://geo010.com/content/ranking-drop-diagnosis.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:image" content="https://geo010.com/og-image.png"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:site_name" content="GEO Notes"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Found but Not Clicked: Diagnosing GEO Ranking Drops"/>
+<meta name="twitter:description" content="A query-to-page method for GEO ranking-drop triage, tested on five real keyword clusters with first-party Search Console data."/>
+<meta name="twitter:image" content="https://geo010.com/og-image.png"/>
+<meta name="keywords" content="GEO ranking drop,query to page,GEO diagnosis,found but not clicked,Google Search Console query data,GEO first-party data,average position,CTR,answer box,Generative Engine Optimization">
+<meta http-equiv="Last-Updated" content="2026-12-14">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; line-height: 1.9; color: #1a1a1a; background: #f5f5f5; }
+  .main { flex: 1; max-width: 800px; margin: 0 auto; padding: 48px 32px 80px; }
+  .content { background: #fff; border-radius: 12px; padding: 40px 48px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .content .breadcrumb { color: #888; font-size: 0.85em; margin-bottom: 16px; }
+  .article-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: #888; font-size: 0.88em; margin: 4px 0 16px; }
+  .article-meta a { color: #0066cc; text-decoration: none; }
+  .article-meta a:hover { text-decoration: underline; }
+  .content .breadcrumb a { color: #0066cc; text-decoration: none; }
+  .content .breadcrumb a:hover { text-decoration: underline; }
+  .content h1 { font-size: 1.5em; margin: 40px 0 12px; color: #1a1a2e; padding-top: 8px; }
+  .content h1:first-of-type { margin-top: 0; }
+  .content h2 { font-size: 1.4em; margin: 32px 0 16px; color: #1a1a2e; padding-bottom: 8px; border-bottom: 1px solid #f0f0f0; }
+  .content h3 { font-size: 1.15em; margin: 24px 0 12px; color: #333; }
+  .content p { margin-bottom: 16px; color: #333; }
+  .content p:last-child { margin-bottom: 0; }
+  .content strong { color: #111; }
+  .content blockquote { margin: 16px 0; padding: 16px 20px; background: #f8f9ff; border-left: 4px solid #4fc3f7; border-radius: 0 8px 8px 0; color: #555; font-style: normal; }
+  .content blockquote strong { color: #1a1a2e; }
+  .content hr { margin: 32px 0; border: none; border-top: 1px solid #e8e8e8; }
+  .content ul, .content ol { margin: 8px 0 16px 24px; }
+  .content li { margin-bottom: 6px; color: #333; }
+  .content table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.93em; }
+  .content th { background: #f0f2f5; padding: 10px 14px; text-align: left; font-weight: 600; color: #333; border: 1px solid #e0e0e0; }
+  .content td { padding: 8px 14px; border: 1px solid #e8e8e8; color: #444; }
+  .content tr:nth-child(even) td { background: #fafafa; }
+  .content code { background: #f0f0f0; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; color: #e74c3c; }
+  .content img { max-width: 100%; border-radius: 8px; margin: 16px 0; }
+  .glossary-link { color: #0066cc; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
+  .glossary-link:hover { color: #004499; text-decoration-style: solid; }
+  .nav-links { display: flex; justify-content: space-between; margin-top: 48px; padding-top: 24px; border-top: 1px solid #eee; }
+  .nav-links a { color: #0066cc; text-decoration: none; font-size: 0.95em; }
+  .nav-links a:hover { text-decoration: underline; }
+  @media (max-width: 768px) {
+    .main { padding: 24px 16px; }
+    .content { padding: 24px 20px; border-radius: 8px; }
+    .content h1 { font-size: 1.3em; }
+    .content h2 { font-size: 1.2em; }
+    .nav-links { flex-direction: column; gap: 12px; }
+  }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+
+  .site-header { background: #1a1a2e; color: #fff; position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+  .navbar { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; min-height: 56px; gap: 16px; }
+  .navbar .brand { color: #4fc3f7; text-decoration: none; font-weight: 700; font-size: 1.02em; white-space: nowrap; }
+  .navbar .brand:hover { color: #fff; }
+  .topnav { display: flex; align-items: center; gap: 2px; }
+  .topnav > a, .topnav .dropbtn { color: #ccc; text-decoration: none; font-size: 0.92em; padding: 8px 12px; border-radius: 6px; cursor: pointer; background: none; border: none; font-family: inherit; line-height: 1.6; display: inline-flex; align-items: center; gap: 4px; }
+  .topnav > a:hover, .topnav > a.active, .topnav .dropbtn:hover, .topnav .dropbtn.active { color: #fff; background: rgba(255,255,255,0.12); }
+  .dropdown { position: relative; }
+  .dropdown-panel { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.18); padding: 18px 22px; gap: 26px; z-index: 9999; min-width: 900px; }
+  .dropdown:hover .dropdown-panel, .dropdown.open .dropdown-panel { display: flex; }
+  .dropdown-panel .col { min-width: 150px; }
+  .dropdown-panel h4 { font-size: 0.78em; color: #1a1a2e; margin: 16px 0 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .dropdown-panel .col > h4:first-child { margin-top: 0; }
+  .dropdown-panel a { display: block; padding: 3px 0; color: #444; text-decoration: none; font-size: 0.9em; white-space: nowrap; }
+  .dropdown-panel a:hover { color: #0066cc; text-decoration: underline; }
+  .dropdown-panel a.active, .dropdown-panel h4.active { color: #0066cc; font-weight: 600; }
+  .dropdown-panel a.new::after, .articles a.new::after { content: "NEW"; display: inline-block; margin-left: 6px; padding: 0 6px; font-size: 10px; line-height: 1.5; font-weight: 700; color: #1a1a2e; background: #4fc3f7; border-radius: 8px; vertical-align: middle; }
+  .menu-toggle { display: none; background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; padding: 4px 8px; line-height: 1; }
+  .main { max-width: 1000px; }
+  @media (max-width: 767px) {
+    .menu-toggle { display: block; }
+    .navbar { flex-wrap: wrap; padding: 0 16px; }
+    .topnav { display: none; width: 100%; flex-direction: column; align-items: stretch; padding: 4px 4px 16px; }
+    .topnav.open { display: flex; }
+    .dropdown { width: 100%; }
+    .dropdown-panel { position: static; transform: none; min-width: 0; width: 100%; box-shadow: none; border: none; border-radius: 0; background: #22223b; padding: 4px 4px 8px; flex-direction: column; gap: 0; }
+    .dropdown-panel .col { width: 100%; min-width: 0; }
+    .dropdown-panel h4 { color: #4fc3f7; margin-top: 12px; }
+    .dropdown-panel a { color: #ccc; }
+    .topnav > a, .topnav .dropbtn { width: 100%; text-align: left; padding: 10px 12px; }
+  }
+  .footer { margin-top: 48px; text-align: center; color: #999; font-size: 0.85em; border-top: 1px solid #e0e0e0; padding-top: 24px; }
+  .footer a { color: #0066cc; text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Found but Not Clicked: Diagnosing GEO Ranking Drops",
+  "description": "A first-party query-to-page method for diagnosing GEO ranking drops and found-but-not-clicked queries, tested on 5 real keyword clusters with 7-day GSC data and honest limits.",
+  "author": { "@type": "Person", "name": "Junfeng Lu", "url": "https://geo010.com/about.html#author" },
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://geo010.com/content/ranking-drop-diagnosis.html" },
+  "publisher": { "@type": "Organization", "name": "GEO Notes", "url": "https://geo010.com" },
+  "inLanguage": "en",
+  "image": "https://geo010.com/og-image.png"
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a query-to-page pull and why does GEO diagnosis need it?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A query-to-page pull maps each Search Console query to the URL that actually received its impressions. Without it you fix a guessed page. On this site a 7-day pull mapped 'ai crawler optimization' and 'ai crawl optimisation' to /technical/ai-crawler-management.html and the backlinks queries to /content/backlinks-in-geo.html. Source: Google Search Console, pulled 2026-12-14." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does 'found but not clicked' mean here?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A query earned impressions at a top-20 average position (for example 'backlinks for geo' at 14.0 and 'ai crawl optimisation' at 15.8) but zero clicks. The page was surfaced and skipped, which is a snippet and answer-intent problem, not a discovery problem. Source: Google Search Console, 7-day window Dec 7–14, 2026." }
+    },
+    {
+      "@type": "Question",
+      "name": "How did we triage the ranking drop of 'ai crawler optimization'?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Its average position moved 25.6 to 38.6 between two 7-day windows. The query-to-page pull showed it still landed on the most relevant page on the site, with no better candidate to hand it to. We therefore classified the drop as external SERP competition, not an on-site page mismatch, and did not swap or rewrite the page for it. Source: gsc-query-page-2026-12-07.md and gsc-query-page-2026-12-14.md." }
+    },
+    {
+      "@type": "Question",
+      "name": "What did we change for the top-20 zero-click pages?",
+      "acceptedAnswer": { "@type": "Answer", "text": "We added a one-sentence definition answer-box directly after the H1 on the two landing pages, because neither had an extractable definition in the first screen — the same pattern that worked on the entity-density page earlier. We also aligned dateModified and sitemap lastmod to 2026-12-14. Effect is a cross-period check: re-pull the same queries next week." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Search Console tell us why a ranking dropped?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. GSC reports clicks, impressions, CTR and average position, not the reason for a position change. The query-to-page method narrows the possibilities (page mismatch vs snippet vs external competition) but cannot prove causation from one site and short windows." }
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://geo010.com/" },
+    { "@type": "ListItem", "position": 2, "name": "IV. Content Strategy", "item": "https://geo010.com/content-strategy.html" },
+    { "@type": "ListItem", "position": 3, "name": "Found but Not Clicked: Diagnosing GEO Ranking Drops", "item": "https://geo010.com/content/ranking-drop-diagnosis.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="layout">
+  <header class="site-header">
+    <div class="navbar">
+      <a class="brand" href="../index.html">&#x1F4D6; GEO Notes</a>
+      <nav class="topnav" id="topnav">
+        <a href="../index.html" data-nav="home">Home</a>
+        <a href="../fundamentals/what-is-geo.html" data-nav="what">What is GEO</a>
+        <div class="dropdown" data-nav="chapters">
+          <button class="dropbtn" type="button">Chapters &#x25BE;</button>
+          <div class="dropdown-panel">
+            <div class="col">
+              <h4>I. Fundamentals</h4>
+              <a href="../fundamentals/what-is-geo.html">What is GEO?</a>
+              <a href="../fundamentals/seo-vs-geo.html">Is SEO Dead?</a>
+              <a href="../fundamentals/eeat-trust-mechanism.html">E-E-A-T Trust</a>
+              <a href="../fundamentals/llms-txt-guide.html">LLMs.txt Guide</a>
+              <a href="../fundamentals/answer-assetization.html">Answer Assetization</a>
+              <a href="../fundamentals/ai-vs-traditional-search.html">AI vs Traditional Search</a>
+              <a href="../fundamentals/geo-quick-start-checklist.html">GEO Quick Start Checklist</a>
+              <h4>II. Metrics</h4>
+              <a href="../metrics/citation-share.html">Citation Share</a>
+              <a href="../metrics/entity-density.html">Entity Density</a>
+              <a href="../metrics/sheep-framework.html">SHEEP Framework</a>
+              <a href="../metrics/competitive-ai-analysis.html" class="new">Competitive AI Analysis</a>
+              <h4>&#x1F4AC; Community</h4>
+              <a href="../community.html">Community Home</a>
+              <a href="../community/what-is-json-ld.html">What is JSON-LD?</a>
+              <a href="../community/geo-content-template.html">The GEO Content Template</a>
+              <a href="../community/one-week-geo-readiness.html">One-Week GEO Readiness</a>
+              <a href="../community/two-week-crawler-data.html">Two-Week Crawler Data</a>
+              <a href="../community/geo-impact-attribution-new-site.html">Crawler Impact &amp; Launch Checklist</a>
+            </div>
+            <div class="col">
+              <h4>III. Models</h4>
+              <a href="../models/3c-optimization-model.html">3C Model</a>
+              <a href="../models/geo-evolution.html">GEO Evolution</a>
+              <a href="../models/source-authority.html">Source Authority</a>
+              <a href="../models/geo-vs-aeo.html" class="new">GEO vs AEO</a>
+              <h4>IV. Content</h4>
+              <a href="../content/eeat-in-geo.html">E-E-A-T in GEO</a>
+              <a href="../content/knowledge-entropy.html">Knowledge Entropy</a>
+              <a href="backlinks-in-geo.html">Backlinks in GEO</a>
+              <a href="ranking-drop-diagnosis.html" class="new active">Diagnosing Ranking Drops</a>
+              <a href="backlinks-for-geo-query-data.html" class="new">Backlinks for GEO: Query Data</a>
+              <a href="backlinks-geo-first-party-evidence.html" class="new">Backlinks: 90-Day Data</a>
+              <a href="../content/source-matrix-strategy.html" class="new">Source Matrix</a>
+              <a href="../content/topical-authority.html">Topical Authority</a>
+              <a href="../content/content-freshness.html">Content Freshness</a>
+              <a href="../content/multimodal-content.html">Multimodal Content</a>
+              <a href="../content/question-driven-strategy.html">Question-Driven Strategy</a>
+              <a href="../content/local-geo-longtail.html">Local GEO</a>
+            </div>
+            <div class="col">
+              <h4>V. Technical</h4>
+              <a href="../technical/schema-markup-guide.html">Schema Markup</a>
+              <a href="../technical/llms-txt-advanced.html">LLMs.txt Advanced</a>
+              <a href="../technical/entity-knowledge-graph.html">Entity &amp; Knowledge Graph</a>
+              <a href="../technical/ai-crawler-management.html">AI Crawler Management</a>
+              <a href="../technical/track-ai-citations.html">Track AI Citations</a>
+              <a href="../technical/geo-tools-review.html">Tools Review</a>
+              <a href="../technical/per-engine-optimization.html" class="new">Per-Engine Optimization</a>
+            </div>
+            <div class="col">
+              <h4>VI. Brand</h4>
+              <a href="../brand/brand-as-source.html">Brand as Source</a>
+              <a href="../brand/eeat-brand-implementation.html">EEAT Brand</a>
+              <a href="../brand/crisis-pr-geo.html">Crisis PR</a>
+              <a href="../brand/ai-hallucination-protection.html" class="new">Hallucination Protection</a>
+              <a href="../brand/multi-brand-geo.html">Multi-Brand</a>
+              <a href="../brand/ecommerce-geo.html">E-Commerce</a>
+              <a href="../brand/b2b-brand-geo.html">B2B Brand</a>
+              <h4>VII. Industry</h4>
+              <a href="../industry/healthcare-geo.html">Healthcare</a>
+              <a href="../industry/finance-geo.html">Finance</a>
+              <a href="../industry/education-geo.html">Education</a>
+              <a href="../industry/legal-geo.html">Legal</a>
+              <a href="../industry/local-services-geo.html">Local Services</a>
+              <a href="../industry/manufacturing-geo.html">Manufacturing</a>
+              <a href="../industry/saas-geo.html">SaaS</a>
+              <a href="../industry/ecommerce-product-geo.html">E-commerce Products</a>
+            </div>
+            <div class="col">
+              <h4>VIII. Cases</h4>
+              <a href="verified-crawler-audit.html" class="new">Verified Crawler Audit</a>
+              <a href="tool-site-ai-discovery.html" class="new">13-Page Tool Site Discovery</a>
+              <a href="zero-ai-crawls-baseline.html" class="new">Zero AI Crawls Baseline</a>
+              <a href="tool-site-launch-audit.html">Tool Site Launch Audit</a>
+              <a href="zero-to-one-roadmap.html">Zero to One</a>
+              <a href="full-process-case.html">Full Case Study</a>
+              <a href="geo-ai-audit.html">AI-Readiness Audit</a>
+              <a href="black-hat-prevention.html">Black Hat Prevention</a>
+              <a href="what-ai-assistants-say-citation-share.html">AI Answers: Citation Share</a>
+              <a href="what-ai-assistants-say-entity-density.html">AI Answers: Entity Density</a>
+              <a href="geo-timeline.html" class="new">GEO Timeline</a>
+              <a href="why-ai-answers-vary.html" class="new">Why AI Answers Vary</a>
+              <h4>IX. Data</h4>
+              <a href="../data/core-metrics-system.html">Core Metrics</a>
+              <a href="../data/roi-calculation.html">ROI Calculator</a>
+              <a href="../data/crawler-behavior-data.html">Crawler Behavior Data</a>
+              <a href="../data/data-dashboard-setup.html">Data Dashboard</a>
+              <a href="../data/geo-benchmarks.html" class="new">GEO Benchmarks</a>
+              <a href="../data/ai-referral-attribution.html" class="new">AI Referral Attribution</a>
+            </div>
+          </div>
+        </div>
+        <a href="../community.html" data-nav="community">Community</a>
+        <a href="../glossary.html" data-nav="glossary">Glossary</a>
+        <a href="../about.html" data-nav="about">About</a>
+        <a href="../contact.html" data-nav="contact">Contact</a>
+        <a href="../privacy.html" data-nav="privacy">Privacy</a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-label="Menu" data-toggle="nav">&#x2630;</button>
+    </div>
+  </header>
+  <div class="main">
+    <div class="content">
+      <div class="breadcrumb"><a href="../index.html">Home</a> › <a href="../content-strategy.html">IV. Content Strategy</a> › Found but Not Clicked: Diagnosing GEO Ranking Drops</div>
+
+<div class="article-meta"><span>By <a href="../about.html">Junfeng Lu</a></span><span>·</span><span>Published: 2026-12-14</span><span>·</span><span>First-party query-to-page data, two 7-day windows</span></div>
+
+<h1>Found but Not Clicked: Diagnosing GEO Ranking Drops</h1>
+
+<p>A GEO query can move for three different reasons: the page was never found, the page was found but skipped, or the page slipped while a competitor took the slot. They look identical in a ranking chart and need three different fixes. This article shows how we separated them on this site using one read-only tool — a Search Console query-to-page pull — and what we changed as a result.</p>
+
+<p>Answer first. In the 7-day window Dec 7 &ndash; 14, 2026, three of our core GEO queries sat inside the top 20 with zero clicks: "backlinks for geo" at position 14.0, "ai crawl optimisation" at 15.8, and "backlinks geo" at 15.8. A fourth, "ai crawler optimization", had dropped from 25.6 to 38.6 between two weekly windows. All four mapped to exactly two pages. That mapping — not a title guess — decided what we fixed.</p>
+
+<blockquote><strong>Disclosure and data definitions.</strong> This site is operated by the author of GEO Notes; there is no client work here. Every figure below comes from Google Search Console on geo010.com, pulled with a read-only API. GSC reports clicks, impressions, CTR and average position for queries and pages; it does <strong>not</strong> report why a position changed. Each table states its own window and the two windows are never merged.</blockquote>
+
+<h2>I. The Query-to-Page Pull</h2>
+
+<p>Start by mapping each query to the URL that actually caught its impressions. This is the step that prevents fixing the wrong page.</p>
+
+<div class="table-wrap"><table>
+  <thead><tr><th>Query</th><th>Clicks</th><th>Impressions</th><th>Avg. position</th><th>Landing page</th></tr></thead>
+  <tbody>
+    <tr><td>backlinks for geo</td><td>0</td><td>6</td><td>14.0</td><td>/content/backlinks-in-geo.html</td></tr>
+    <tr><td>backlinks geo</td><td>0</td><td>5</td><td>15.8</td><td>/content/backlinks-in-geo.html</td></tr>
+    <tr><td>ai crawl optimisation</td><td>0</td><td>4</td><td>15.8</td><td>/technical/ai-crawler-management.html</td></tr>
+    <tr><td>ai crawler optimization</td><td>0</td><td>12</td><td>38.6</td><td>/technical/ai-crawler-management.html</td></tr>
+    <tr><td>ai crawler logs</td><td>0</td><td>7</td><td>92.4</td><td>/community/two-week-crawler-data.html</td></tr>
+  </tbody>
+</table></div>
+
+<p><small>Source: Google Search Console query-to-page pull, 7-day window Dec 7 &ndash; 14, 2026 (gsc-query-page-2026-12-14.md, pulled 2026-12-14). Site property https://geo010.com/.</small></p>
+
+<p>Four of the five queries resolve to two pages. That is a useful result: there is no sprawl to untangle and no second "mystery" URL to fix. It also rules out the cheapest explanation — that the queries were landing on the wrong pages.</p>
+
+<h2>II. Triage: Three Problems, Three Fixes</h2>
+
+<p>Once every query has a page, sort it into one of three buckets. Each bucket has a distinct next action.</p>
+
+<div class="table-wrap"><table>
+  <thead><tr><th>Bucket</th><th>Signal</th><th>Example from this pull</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td>Not found</td><td>Position deep (60+) or no impressions</td><td>ai crawler logs, 92.4</td><td>Discovery / crawl work; not a snippet fix</td></tr>
+    <tr><td>Found but not clicked</td><td>Top-20 position, zero clicks</td><td>backlinks for geo 14.0; ai crawl optimisation 15.8</td><td>Snippet + first-screen answer</td></tr>
+    <tr><td>Ranking drop</td><td>Position fell, page still most relevant</td><td>ai crawler optimization 25.6 &rarr; 38.6</td><td>Triage cause; do not blindly rewrite</td></tr>
+  </tbody>
+</table></div>
+
+<p><small>Source: this article's classification of gsc-query-page-2026-12-14.md and the prior-week baseline gsc-query-page-2026-12-07.md. Buckets are an interpretation of the reported numbers, not a GSC feature.</small></p>
+
+<p>The value of the table is that it stops one fix being applied to every problem. A page with no impressions and a page with a top-20 position need opposite treatments.</p>
+
+<h2>III. The Ranking Drop We Did Not "Fix"</h2>
+
+<p>"ai crawler optimization" is the interesting case. It fell 12.9 positions in a week — from 25.6 (window Nov 30 &ndash; Dec 7) to 38.6 (Dec 7 &ndash; 14). The reflex is to rewrite the page.</p>
+
+<div class="table-wrap"><table>
+  <thead><tr><th>Window</th><th>Avg. position</th><th>Impressions</th><th>Landing page</th></tr></thead>
+  <tbody>
+    <tr><td>Nov 30 &ndash; Dec 7, 2026</td><td>25.6</td><td>14</td><td>/technical/ai-crawler-management.html</td></tr>
+    <tr><td>Dec 7 &ndash; 14, 2026</td><td>38.6</td><td>12</td><td>/technical/ai-crawler-management.html</td></tr>
+  </tbody>
+</table></div>
+
+<p><small>Source: gsc-query-page-2026-12-07.md and gsc-query-page-2026-12-14.md. Both are 7-day windows; impressions differ by 2, which is within normal weekly noise.</small></p>
+
+<p>Both windows point to the same page, and that page's title already names "AI Crawler Optimization" — the exact intent. We checked the other crawler-related URLs on the site (a verified-crawler audit case, a crawler-behavior data page, a two-week data article). None is a better match for an "optimization" query; they serve case and data intent instead. With no on-site page to hand the query to, we classified the drop as external SERP competition and left the page unchanged. A ranking drop with no page mismatch is not evidence that your page got worse.</p>
+
+<h2>IV. What We Did Fix: The Answer Gap</h2>
+
+<p>The top-20 zero-click pages shared one structural trait. Both had a blockquote introduction below the H1 and neither had an extractable one-sentence definition in the first screen. Earlier on this site, adding a definition block to the entity-density page coincided with AI engines beginning to surface that definition. So we applied the same pattern here.</p>
+
+<ul>
+  <li>On /technical/ai-crawler-management.html: a definition answer-box after the H1 — the four levers (crawlability, understandability, citability, crawl frequency) plus the first-party 218-visit verifiedBotCategory figure.</li>
+  <li>On /content/backlinks-in-geo.html: a definition answer-box stating that in GEO a backlink is a trust endorsement rather than a ranking vote.</li>
+  <li>On both: dateModified and sitemap lastmod aligned to 2026-12-14, so freshness is not silently stale.</li>
+  <li>Titles and meta descriptions were left alone — they had already been intent-matched on Dec 7 and this pass was not a blind rewrite.</li>
+</ul>
+
+<p>The claim is deliberately narrow: we changed a structural gap we could see, and we will test it. We are not claiming the answer-box caused anything yet.</p>
+
+<h2>V. The Site Around These Queries</h2>
+
+<p>For context, the same 7-day window recorded 3 clicks and 614 impressions at 0.5% CTR and average position 47.1 site-wide. The two pages that did earn clicks were "geo benchmarks" (2 clicks, position 17.7) and "black hat prevention" (1 click, position 29.5) — both specific-intent pages.</p>
+
+<p><small>Source: RPT-2026-12-14-geo010.md, GSC 7-day window Dec 7 &ndash; 14, 2026 (gsc_pull.py, pulled 2026-12-14). Click counts are single digits; treat every per-query rate as fragile.</small></p>
+
+<p>AI crawler activity in the same window was 205 visits (AI Crawler 134, AI Search 70, AI Assistant 1), down from 218 the prior week, mainly because AI Search fell from 122 to 70. Robots rules and crawl endpoints were unchanged, so this reads as an external behaviour shift, not a site regression. <small>Source: RPT-2026-12-14-geo010.md / cf-week.md, CF_ANALYTICS_API.</small></p>
+
+<h2>VI. Honest Limits</h2>
+
+<p>One site, two 7-day windows, single-digit impression and click counts. A 12-position move on 12 impressions is noisy; we cannot attribute it to competitors with the same confidence we can rule out a page mismatch. Search Console does not publish the reason for a ranking change, and this method narrows the possibilities rather than proving a cause.</p>
+
+<p>The defensible result is the workflow, not a certainty: pull query to page first; separate not-found, not-clicked and ranking-drop; fix only the bucket with a visible, on-site lever. The answer-box change is now a live test. Next week we re-pull these exact queries. If the top-20 zero-click terms gain a click while position holds, the answer-gap explanation gains weight; if not, we record it and move on rather than stacking more edits.</p>
+
+<hr>
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>What is a query-to-page pull and why does GEO diagnosis need it?</h3>
+<p>It maps each Search Console query to the URL that received its impressions. Without it you fix a guessed page. Here a 7-day pull mapped the crawler-optimization queries to /technical/ai-crawler-management.html and the backlinks queries to /content/backlinks-in-geo.html. Source: Google Search Console, pulled 2026-12-14.</p>
+
+<h3>What does "found but not clicked" mean?</h3>
+<p>A query earned impressions at a top-20 average position — "backlinks for geo" at 14.0, "ai crawl optimisation" at 15.8 — but zero clicks. The page was surfaced and skipped: a snippet and answer-intent problem, not a discovery problem.</p>
+
+<h3>How did we triage the ranking drop?</h3>
+<p>"ai crawler optimization" moved 25.6 &rarr; 38.6 across two weekly windows but still landed on the most relevant on-site page, with no better candidate. We classified it as external SERP competition and did not swap or rewrite the page for it.</p>
+
+<h3>What changed on the zero-click pages?</h3>
+<p>We added a one-sentence definition answer-box after the H1 on the two landing pages, which lacked an extractable first-screen definition, and aligned dateModified and sitemap lastmod to 2026-12-14. The effect is a cross-period check via next week's re-pull.</p>
+
+<h3>Can Search Console tell us why a ranking dropped?</h3>
+<p>No. It reports clicks, impressions, CTR and average position, not causes. The query-to-page method narrows the possibilities (page mismatch, snippet, external competition) but cannot prove causation from one site and short windows.</p>
+
+      <div class="nav-links">
+        <a href="backlinks-for-geo-query-data.html">← Backlinks: Query Data</a>
+        <a href="../content-strategy.html">📖 Contents</a>
+        <a href="eeat-in-geo.html">E-E-A-T in GEO →</a>
+      </div>
+    </div>
+    <div class="footer">
+      <p>GEO Notes · IV. Content Strategy</p>
+      <p><a href="../about.html">About</a> · <a href="../contact.html">Contact</a> · <a href="../privacy.html">Privacy Policy</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap.xml</a></p>
+    </div>
+  </div>
+</div>
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3QR6VvmXkab0M8Cu",ck:"3QR6VvmXkab0M8Cu"})</script>
+
+
+
+
+
+<script>
+(function(){
+  var tog = document.querySelector('[data-toggle="nav"]');
+  if (tog) {
+    tog.addEventListener('click', function(){
+      var nav = document.getElementById('topnav');
+      if (nav) { nav.classList.toggle('open'); }
+    });
+  }
+  document.querySelectorAll('.topnav .dropbtn').forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      this.parentElement.classList.toggle('open');
+    });
+  });
+  var seg = (location.pathname || '/').split('/').filter(Boolean);
+  var r = (seg[0] || 'index.html');
+  var chapterDirs = ['fundamentals','metrics','models','content','technical','brand','industry','cases','data'];
+  var key;
+  if (r === 'what-is-geo.html') { key = 'what'; }
+  else if (chapterDirs.indexOf(r) !== -1) { key = 'chapters'; }
+  else if (r === 'index.html' || r === '') { key = 'home'; }
+  else { key = r.replace('.html', ''); }
+  var t = document.querySelector('.topnav [data-nav="' + key + '"]');
+  if (t) {
+    if (t.classList.contains('dropdown')) {
+      var db = t.querySelector('.dropbtn');
+      if (db) { db.classList.add('active'); }
+    } else {
+      t.classList.add('active');
+    }
+  }
+})();
+</script></body>
+</html>

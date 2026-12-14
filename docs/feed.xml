@@ -3,10 +3,17 @@
 <channel>
   <title>GEO Notes</title>
   <link>https://geo010.com</link>
-  <description>69 in-depth articles on Generative Engine Optimization, from fundamentals to implementation. Master the GEO playbook for AI-era brand growth.</description>
+  <description>70 in-depth articles on Generative Engine Optimization, from fundamentals to implementation. Master the GEO playbook for AI-era brand growth.</description>
   <language>en</language>
   <atom:link href="https://geo010.com/feed.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Found but Not Clicked: Diagnosing GEO Ranking Drops</title>
+    <link>https://geo010.com/content/ranking-drop-diagnosis.html</link>
+    <guid>https://geo010.com/content/ranking-drop-diagnosis.html</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+    <description>A first-party query-to-page method for diagnosing GEO ranking drops and found-but-not-clicked queries, tested on 5 real keyword clusters with 7-day GSC data and honest limits.</description>
+  </item>
   <item>
     <title>Backlinks for GEO: What First-Party Query Data Actually Shows</title>
     <link>https://geo010.com/content/backlinks-for-geo-query-data.html</link>
